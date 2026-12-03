@@ -1,10 +1,14 @@
 package mk.ukim.finki.wp.lab.repository;
 
 import mk.ukim.finki.wp.lab.model.Registration;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
+// save, findAll ... are inherited from JpaRepository
+@Repository
+public interface RegistrationRepository extends JpaRepository<Registration, Long> {
 
-public interface RegistrationRepository {
-    Registration save(Registration registration);
-    List<Registration> findAll();
+    // DELETE FROM registrations WHERE workshop_id = ?
+    // (needed before deleting a workshop, because registrations point to it with a foreign key)
+    void deleteAllByWorkshop_Id(Long workshopId);
 }
